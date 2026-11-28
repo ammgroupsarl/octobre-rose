@@ -1,0 +1,249 @@
+/* ECHOROSE : presentation medicale et humaine */
+:root {
+  --echo-blue: #153e58;
+  --echo-teal: #087e83;
+  --echo-pink: #b63f72;
+  --echo-text: #263f4c;
+  --echo-muted: #526b77;
+  --echo-border: #d8e5e9;
+  --echo-light: #f3f8fa;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: #fff;
+  color: var(--echo-text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+}
+body.locked { overflow: auto; }
+#opening { display: none !important; }
+
+.hero,
+.inner-header {
+  background: #f0f7f9 !important;
+  background-image: none !important;
+  color: var(--echo-blue) !important;
+  padding: 24px 6vw 56px;
+}
+.hero {
+  min-height: auto !important;
+  height: auto !important;
+  overflow: visible;
+}
+.hero::before,
+.hero::after {
+  display: none !important;
+}
+.hero nav,
+.inner-header nav {
+  position: relative !important;
+  inset: auto !important;
+  width: auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 18px 24px;
+  background: #fff;
+  color: var(--echo-blue);
+  border: 1px solid var(--echo-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px #153e5808;
+}
+.brand {
+  font: 700 1.85rem/1.2 "Segoe UI", Arial, sans-serif !important;
+  letter-spacing: -.05em;
+  color: var(--echo-blue) !important;
+  max-width: none !important;
+}
+.brand b { color: var(--echo-pink) !important; }
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: none !important;
+  justify-content: flex-start;
+  font-size: .88rem;
+}
+.nav-links a {
+  color: var(--echo-blue) !important;
+  padding: 8px 11px;
+  border-radius: 8px;
+  text-decoration: none !important;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background: #e8f4f5;
+  color: #08686c !important;
+}
+.hero-copy {
+  position: relative !important;
+  inset: auto !important;
+  padding: 65px 0 20px !important;
+  margin: 0 !important;
+  width: 100%;
+  max-width: 900px;
+}
+.hero h1 {
+  font: 650 clamp(2.5rem, 5.5vw, 4.8rem)/1.12
+    "Segoe UI", Arial, sans-serif !important;
+  letter-spacing: -.045em;
+  color: var(--echo-blue);
+}
+h1 em, h2 em {
+  color: var(--echo-teal) !important;
+  font-style: normal;
+}
+.hero .lead {
+  color: var(--echo-muted) !important;
+  max-width: 740px;
+  font-size: 1.12rem;
+}
+.eyebrow,
+.hero .eyebrow,
+.page-marker {
+  color: var(--echo-teal) !important;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.edition { display: none !important; }
+.actions { flex-wrap: wrap; gap: 12px; }
+
+.primary,
+.ghost,
+#pledge,
+#messageForm button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font: 600 .94rem/1.4 "Segoe UI", Arial, sans-serif;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.primary,
+#pledge,
+#messageForm button[type="submit"] {
+  background: var(--echo-teal) !important;
+  color: #fff !important;
+  border: 1px solid var(--echo-teal);
+}
+.ghost {
+  background: #fff !important;
+  color: var(--echo-blue) !important;
+  border: 1px solid #b7ced7 !important;
+}
+.primary:hover { background: #08676b !important; }
+
+.discovery {
+  padding: 64px 6vw;
+}
+.discovery h2,
+.final h2 {
+  font: 600 clamp(2rem, 4vw, 3.2rem)/1.2
+    "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+.discovery h3 {
+  font: 650 1.4rem/1.35 "Segoe UI", Arial, sans-serif;
+  color: var(--echo-blue);
+}
+.discovery p { line-height: 1.8; }
+.discovery a:not(.primary):not(.ghost) {
+  color: #096b76;
+}
+.intro-card,
+.cancer-card,
+.journeys a,
+.message-card,
+.support-grid article {
+  background: #fff !important;
+  color: var(--echo-text) !important;
+  border: 1px solid var(--echo-border);
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #153e5805;
+}
+.support-grid article { padding: 24px; }
+.cancer-card:first-child {
+  background: #edf7f7 !important;
+  color: var(--echo-text) !important;
+}
+.cancer-card:first-child .cancer-symbol,
+.cancer-symbol { color: var(--echo-teal) !important; }
+.journeys a:hover {
+  background: #edf7f7 !important;
+  border-color: #8cbfc4;
+}
+.cancer-section,
+.meetings,
+.harmattan-section,
+.services-section {
+  background: var(--echo-light) !important;
+}
+.optional-quiz {
+  background: #fff;
+  border-color: var(--echo-border);
+}
+.optional-quiz button {
+  border-color: #9ebfc6;
+  color: var(--echo-blue);
+}
+.page-marker { margin-top: 40px; }
+.inner-header h1 {
+  color: var(--echo-blue);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 650;
+}
+.final {
+  background: #eaf5f5 !important;
+  color: var(--echo-blue) !important;
+}
+.final p { color: var(--echo-muted); }
+footer {
+  background: #12364a !important;
+  color: #f0f7fa !important;
+}
+footer a,
+footer small { color: #d7e8ee !important; }
+footer strong { font-size: 1.3rem; }
+.music-player { display: none !important; }
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: 1rem;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #b63f72;
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .hero, .inner-header { padding: 16px 5vw 36px; }
+  .hero nav, .inner-header nav { padding: 16px; }
+  .nav-links { width: 100%; font-size: .82rem; }
+  .nav-links a { padding: 7px 9px; }
+  .hero-copy { padding-top: 38px !important; }
+  .discovery { padding: 42px 5vw; }
+  .discovery-grid, .support-grid, .journeys,
+  .home-explore .journeys, .cancer-grid {
+    grid-template-columns: 1fr;
+  }
+  .actions > * { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
