@@ -1,0 +1,35 @@
+.er-video h3 { font-size:19px; margin:16px 0; }
+.er-video-player {
+  display:grid;
+  place-items:center;
+  aspect-ratio:16/9;
+  width:100%;
+  overflow:hidden;
+  border:1px solid #dce7eb;
+  border-radius:12px;
+  background:#edf4f7;
+}
+.er-video-load {
+  margin:20px;
+  padding:14px 22px;
+  border:0;
+  border-radius:8px;
+  color:#fff;
+  background:#08777d;
+  font:600 16px/1.5 "Segoe UI",Arial,sans-serif;
+  cursor:pointer;
+}
+.er-video-load:hover { background:#065f64; }
+.er-video-load:focus-visible { outline:3px solid #b53e70; outline-offset:5px; }
+.er-video-player iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+}
+.fiche-body .er-video-context {
+  padding:16px;
+  border-left:3px solid #08777d;
+  background:#f3f8fa;
+  font-size:14px;
+}
