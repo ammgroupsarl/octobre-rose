@@ -1,0 +1,47 @@
+.catalogue-page { color:#354f5d; }
+.catalogue-intro { padding:48px 0; background:#f9f2f6; }
+.catalogue-intro h1 { max-width:850px; margin-bottom:22px; }
+.catalogue-intro p:not(.eyebrow) { max-width:800px; margin-top:16px; }
+.catalogue-page .catalogue-note {
+  font-size:14px; line-height:1.7; color:#586e7a; margin-top:24px;
+}
+.catalogue-content { padding-block:36px 48px; }
+.catalogue-tools {
+  display:grid; grid-template-columns:2fr 1fr; gap:24px;
+  padding:24px; border:1px solid #dce7eb; border-radius:14px;
+  background:#f4f8fa; margin-bottom:20px;
+}
+.catalogue-tools[hidden], .catalogue-card[hidden], #catalogueEmpty[hidden] {
+  display:none;
+}
+.catalogue-tools label { display:block; font-size:14px; font-weight:650; margin-bottom:8px; }
+.catalogue-tools input,.catalogue-tools select {
+  width:100%; min-width:0; padding:13px; border:1px solid #b8ccd5;
+  border-radius:8px; background:white; color:#153e58; font:inherit;
+}
+#catalogueCount { font-size:14px; margin-bottom:20px; }
+.catalogue-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.catalogue-card {
+  padding:24px; border:1px solid #dce7eb;
+  border-top:5px solid var(--card-color); border-radius:12px;
+  background:white; scroll-margin-top:24px;
+}
+.catalogue-family { color:#586e7a; font-size:12px; }
+.catalogue-card h2 { font-size:22px; margin:12px 0 20px; letter-spacing:-.3px; }
+.catalogue-card summary { cursor:pointer; color:#08777d; font-size:15px; font-weight:650; }
+.catalogue-card details p { font-size:15px; line-height:1.7; margin-top:16px; }
+.catalogue-card details a { display:inline-block; color:#08777d; font-size:14px; text-decoration:underline; margin-top:16px; }
+.catalogue-help { background:#eff7f6; padding:36px 0; }
+.catalogue-help p { margin:16px 0 22px; max-width:720px; }
+.catalogue-page :is(input,select,summary):focus-visible {
+  outline:3px solid #b53e70; outline-offset:4px;
+}
+@media(max-width:1000px) {
+  .catalogue-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:760px) {
+  .catalogue-grid,.catalogue-tools { grid-template-columns:1fr; }
+  .catalogue-intro { padding:32px 0; }
+  .catalogue-card { padding:22px; }
+  .catalogue-tools { padding:18px; gap:16px; }
+}
