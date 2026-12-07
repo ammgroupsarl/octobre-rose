@@ -1,0 +1,187 @@
+/* ECHOROSE - ANNUAIRE MEDICAL V2 */
+
+.er-directory [hidden] {
+    display: none !important;
+}
+
+.er-directory-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0,1fr);
+    align-items: start;
+    gap: 28px;
+}
+
+.er-directory-preview {
+    margin-top: 24px;
+    background: #fff8e8;
+    border-color: #e6d4a4;
+    color: #76551e;
+}
+
+.er-directory-filters {
+    padding: 24px;
+    position: sticky;
+    top: 110px;
+}
+
+.er-directory-filters h2 {
+    font-size: 20px;
+    margin: 0 0 22px;
+}
+
+.er-directory-field {
+    margin-bottom: 18px;
+}
+
+.er-directory-field label,
+.er-directory-toolbar label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.er-directory-field .er-field,
+.er-directory-toolbar .er-field {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid #b8c9d1;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--er-navy);
+    font: inherit;
+}
+
+.er-directory-filters button {
+    width: 100%;
+}
+
+.er-directory-content {
+    min-width: 0;
+}
+
+.er-directory-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.er-directory-toolbar h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.er-directory-results {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.er-directory-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.er-directory-card h3 {
+    margin: 0;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.er-directory-card p {
+    margin: 0;
+    color: var(--er-text);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.er-directory-status {
+    align-self: flex-start;
+    background: #edf5f6;
+    color: #08636a;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.er-directory-status[data-level="identified"] {
+    background: #edf0f2;
+    color: #526773;
+}
+
+.er-directory-status[data-level="confirmed"] {
+    background: #e7f4ec;
+    color: #23633d;
+}
+
+.er-directory-draft {
+    color: #805c24 !important;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.er-directory-card details {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--er-border);
+}
+
+.er-directory-card summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--er-primary);
+}
+
+.er-directory-card details ul {
+    padding-left: 20px;
+    overflow-wrap: anywhere;
+}
+
+.er-directory-card details a {
+    color: var(--er-primary);
+}
+
+.er-directory-empty {
+    padding: 36px;
+    text-align: center;
+}
+
+.er-directory-empty p {
+    margin-bottom: 24px;
+}
+
+@media(max-width:1050px) {
+    .er-directory-layout {
+        grid-template-columns: 240px minmax(0,1fr);
+    }
+
+    .er-directory-results {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:760px) {
+    .er-directory-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .er-directory-filters {
+        position: static;
+    }
+
+    .er-directory-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .er-directory-toolbar > div {
+        width: 100%;
+    }
+}

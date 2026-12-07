@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annuaire médical | ÉchoRose</title>
+<meta name="description" content="Annuaire des structures de santé ÉchoRose.">
+<link rel="canonical" href="https://ecorose.fr/annuaire.html">
+<link rel="stylesheet" href="accueil.css?v=20261127">
+<link rel="stylesheet" href="contact-echorose.css?v=20261204-1">
+<link rel="stylesheet" href="navigation-v2.css?v=20261207-2">
+<link rel="stylesheet" href="design-system-v2.css?v=2.0">
+<link rel="stylesheet" href="orientation-v2.css?v=1.0">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="annuaire-v2.css?v=1.0">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="ÉchoRose, accueil">
+        <span class="brand-mark" aria-hidden="true">é</span>
+        <span>Écho<span class="brand-pink">Rose</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="cancers.html">S&#8217;informer</a>
+    <a href="prevention.html">Pr&eacute;vention</a>
+    <a href="orientation.html">Trouver des soins</a>
+    <a href="soutien.html">Soutien</a>
+    <a href="rencontres.html">Nos actions</a>
+</nav>
+
+      <a class="header-contact" href="#contact">Nous contacter</a>
+
+      <details class="mobile-menu">
+    <summary>Menu</summary>
+    <nav aria-label="Navigation mobile">
+        <a href="index.html">Accueil</a>
+        <a href="cancers.html">S&#8217;informer</a>
+        <a href="prevention.html">Pr&eacute;vention</a>
+        <a href="orientation.html">Trouver des soins</a>
+        <a href="soutien.html">Soutien</a>
+        <a href="rencontres.html">Nos actions</a>
+        <a href="#contact">Nous contacter</a>
+    </nav>
+</details>
+    </div>
+  </header>
+<main id="contenu" class="er-orientation-v2 er-directory">
+
+  <section class="er-care-hero">
+    <div class="er-container">
+
+      <a class="er-care-link" href="orientation.html">
+        ← Retour à Trouver des soins
+      </a>
+
+      <p class="er-eyebrow">Annuaire médical ÉchoRose</p>
+
+      <h1 class="er-heading">
+        Trouvez une
+        <span class="er-heading-accent">
+          structure de santé.
+        </span>
+      </h1>
+
+      <p class="er-description">
+        Explorez les établissements référencés
+        selon leur localisation et leurs services documentés.
+      </p>
+
+      <div id="er-preview-notice"
+           class="er-note er-directory-preview" hidden>
+        <strong>Aperçu interne de développement</strong>
+        <p>
+          Les brouillons sont visibles uniquement dans cet
+          aperçu local. Les informations restent à confirmer.
+          Aucun partenariat ne doit être déduit du référencement.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="er-section">
+    <div class="er-container er-directory-layout">
+
+      <aside class="er-card er-directory-filters">
+
+        <h2>Affiner la recherche</h2>
+
+        <form id="er-directory-form" autocomplete="off">
+
+          <div class="er-directory-field">
+            <label for="er-dir-query">Rechercher</label>
+            <input id="er-dir-query"
+                   class="er-field"
+                   type="search"
+                   maxlength="150"
+                   placeholder="Nom, service, adresse...">
+          </div>
+
+          <div class="er-directory-field">
+            <label for="er-dir-city">Ville</label>
+            <select id="er-dir-city" class="er-field">
+              <option value="">Toutes les villes</option>
+            </select>
+          </div>
+
+          <div class="er-directory-field">
+            <label for="er-dir-commune">Commune</label>
+            <select id="er-dir-commune" class="er-field">
+              <option value="">Toutes les communes</option>
+            </select>
+          </div>
+
+          <div class="er-directory-field">
+            <label for="er-dir-type">Type de structure</label>
+            <select id="er-dir-type" class="er-field">
+              <option value="">Tous les types</option>
+            </select>
+          </div>
+
+          <div class="er-directory-field">
+            <label for="er-dir-service">Service documenté</label>
+            <select id="er-dir-service" class="er-field">
+              <option value="">Tous les services</option>
+            </select>
+          </div>
+
+          <div class="er-directory-field">
+            <label for="er-dir-level">Vérification</label>
+            <select id="er-dir-level" class="er-field">
+              <option value="">Tous les niveaux</option>
+              <option value="identified">Identifié</option>
+              <option value="documented">Documenté</option>
+              <option value="confirmed">Confirmé</option>
+            </select>
+          </div>
+
+          <button id="er-dir-reset"
+                  type="button"
+                  class="er-btn er-btn-secondary">
+            Réinitialiser les filtres
+          </button>
+
+        </form>
+
+      </aside>
+
+      <div class="er-directory-content">
+
+        <div class="er-directory-toolbar">
+
+          <h2 id="er-dir-count"
+              aria-live="polite">
+            Chargement de l'annuaire...
+          </h2>
+
+          <div>
+            <label for="er-dir-sort">Trier par</label>
+            <select id="er-dir-sort" class="er-field">
+              <option value="name">Nom A–Z</option>
+              <option value="verification">
+                Niveau de vérification
+              </option>
+            </select>
+          </div>
+
+        </div>
+
+        <div id="er-dir-error"
+             class="er-note er-note-rose"
+             role="alert" hidden></div>
+
+        <noscript>
+          <p class="er-note">
+            Activez JavaScript pour consulter l'annuaire.
+          </p>
+        </noscript>
+
+        <div id="er-dir-results"
+             class="er-directory-results"
+             aria-busy="true"></div>
+
+        <div id="er-dir-empty"
+             class="er-card er-directory-empty" hidden>
+
+          <h3 id="er-dir-empty-title">Aucun résultat</h3>
+
+          <p id="er-dir-empty-text">
+            Modifiez vos critères de recherche.
+          </p>
+
+          <a class="er-btn er-btn-secondary"
+             href="orientation.html#orientation-contact">
+            Contacter ÉchoRose
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="er-section er-section-soft">
+    <div class="er-container">
+
+      <h2 class="er-care-title">
+        Comprendre les niveaux de vérification
+      </h2>
+
+      <div class="er-grid er-grid-3">
+
+        <article class="er-card">
+          <h3>Identifié</h3>
+          <p>
+            Structure recensée dans une source publique.
+            Informations encore partielles.
+          </p>
+        </article>
+
+        <article class="er-card">
+          <h3>Documenté</h3>
+          <p>
+            Informations appuyées par des sources
+            institutionnelles ou documentaires.
+          </p>
+        </article>
+
+        <article class="er-card">
+          <h3>Confirmé</h3>
+          <p>
+            Informations confirmées directement
+            auprès de l'établissement.
+          </p>
+        </article>
+
+      </div>
+
+      <aside class="er-note er-care-top">
+        <strong>Important</strong>
+        <p>
+          Le référencement ne constitue ni une recommandation
+          médicale, ni une garantie de disponibilité des soins.
+          Vérifiez les informations auprès de l'établissement.
+          En cas d'urgence, contactez un service médical
+          d'urgence sans attendre une réponse d'ÉchoRose.
+        </p>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+<footer id="contact" class="site-footer">
+    <div class="container footer-layout">
+      <div>
+        <a class="brand footer-brand" href="index.html">
+          Écho<span class="brand-pink">Rose</span>
+        </a>
+        <p>Une initiative AMMGROUP DIGITAL.</p>
+        <p class="footer-location">Lubumbashi · République démocratique du Congo</p>
+      </div>
+      <nav class="footer-links" aria-label="Liens utiles">
+        <a href="articles.html">Articles et actualités</a>
+        <a href="cancers.html">Les cancers et leurs ressources</a>
+        <a href="services.html">AMMGROUP DIGITAL</a>
+      </nav>
+      <div class="footer-contact">
+        <span class="footer-label">Contact</span>
+        <a href="mailto:ammgroup.sarl@gmail.com">ammgroup.sarl@gmail.com</a>
+        <a href="tel:+243995281103">+243 995 281 103</a>
+        <a href="https://wa.me/243991531505" target="_blank" rel="noopener">
+          Écrire sur WhatsApp ↗
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>ÉchoRose — Information et solidarité.</small>
+      <small>Les informations du site ne remplacent pas une consultation médicale.</small>
+    </div>
+  </footer>
+<script src="annuaire-v2.js?v=1.0" defer></script>
+</body>
+</html>

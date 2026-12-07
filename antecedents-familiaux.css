@@ -1,0 +1,211 @@
+/* ECHOROSE V2 - ANTECEDENTS FAMILIAUX */
+
+.er-family-notice {
+    margin-bottom: 28px;
+}
+
+.er-family-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.25fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.er-family-v2 h2 {
+    color: var(--er-navy);
+    font-size: clamp(22px,2.5vw,28px);
+    margin: 0 0 22px;
+}
+
+.er-family-field {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.er-family-field label {
+    font-weight: 650;
+    color: var(--er-navy);
+}
+
+.er-family-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 12px;
+    background: #fff;
+    color: var(--er-navy);
+    border: 1px solid #b8c9d1;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.er-family-field select:focus-visible {
+    outline: 3px solid var(--er-primary);
+    outline-offset: 2px;
+}
+
+.er-family-small {
+    color: var(--er-text);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.er-family-form-card .er-btn {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.er-family-history-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+#er-family-count {
+    color: var(--er-primary);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+#er-family-status {
+    color: var(--er-primary);
+    font-size: 14px;
+    min-height: 22px;
+}
+
+.er-family-empty {
+    padding: 28px;
+    text-align: center;
+    background: var(--er-surface);
+    border-radius: 12px;
+}
+
+.er-family-entry {
+    border: 1px solid var(--er-border);
+    border-left: 4px solid var(--er-primary);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+}
+
+.er-family-entry h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+.er-family-entry p {
+    font-size: 14px;
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+.er-family-entry-actions,
+.er-family-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.er-family-entry-actions button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--er-border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--er-primary);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.er-family-entry-actions .er-family-delete {
+    color: #a12643;
+}
+
+.er-family-danger {
+    border: 1px solid #a12643;
+    color: #a12643;
+    background: #fff;
+}
+
+#er-family-summary {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--er-border);
+}
+
+.er-family-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
+    margin-block: 20px;
+}
+
+.er-family-stats > div {
+    display: grid;
+    gap: 8px;
+    padding: 14px 8px;
+    text-align: center;
+    border-radius: 8px;
+    background: var(--er-surface);
+}
+
+.er-family-stats strong {
+    font-size: 28px;
+    color: var(--er-primary);
+}
+
+.er-family-stats span {
+    font-size: 12px;
+    color: var(--er-text);
+    overflow-wrap: anywhere;
+}
+
+@media(max-width:900px) {
+    .er-family-layout {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+@media(max-width:640px) {
+    .er-family-actions {
+        flex-direction: column;
+    }
+
+    .er-family-actions .er-btn {
+        width: 100%;
+    }
+}
+
+@media print {
+    body.er-family-page .site-header,
+    body.er-family-page .site-footer,
+    body.er-family-page .er-contact-floating,
+    body.er-family-page .skip-link,
+    body.er-family-page .er-family-form-card,
+    body.er-family-page .er-family-entry-actions,
+    body.er-family-page .er-family-actions,
+    body.er-family-page .er-prev-actions,
+    body.er-family-page .er-prev-hero a,
+    body.er-family-page #er-family-status {
+        display: none !important;
+    }
+
+    .er-family-layout {
+        display: block;
+    }
+
+    .er-family-entry {
+        break-inside: avoid;
+    }
+
+    .er-family-history {
+        box-shadow: none;
+        border: 0;
+    }
+}
