@@ -1,0 +1,209 @@
+/* ECHOROSE V2 - DEPISTAGE */
+
+.er-screening-v2 #examens {
+    scroll-margin-top: 100px;
+}
+
+.er-screening-number {
+    display: inline-block;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--er-primary);
+    margin-bottom: 14px;
+}
+
+.er-screening-search {
+    display: grid;
+    gap: 10px;
+    max-width: 780px;
+    margin-bottom: 20px;
+}
+
+.er-screening-search label {
+    font-weight: 650;
+}
+
+.er-screening-search input {
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 18px;
+    background: #fff;
+    border: 1px solid #b8c9d1;
+    border-radius: 9px;
+    color: var(--er-navy);
+    font: inherit;
+}
+
+.er-screening-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.er-screening-filters button {
+    min-height: 44px;
+    padding: 10px 16px;
+    background: #fff;
+    border: 1px solid var(--er-border);
+    border-radius: 8px;
+    color: var(--er-navy);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.er-screening-filters button[aria-pressed="true"] {
+    background: var(--er-primary);
+    border-color: var(--er-primary);
+    color: #fff;
+}
+
+#er-screening-count {
+    color: var(--er-text);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.er-screening-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.er-screening-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #edf5f6;
+    color: var(--er-primary);
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 650;
+    margin-bottom: 18px;
+}
+
+.er-screening-card[data-category="targeted"]
+.er-screening-status {
+    background: var(--er-surface-rose);
+    color: var(--er-rose);
+}
+
+.er-screening-card h3 {
+    font-size: 22px;
+    margin: 0 0 12px;
+}
+
+.er-screening-card .er-screening-exam {
+    color: var(--er-primary);
+    font-weight: 650;
+    margin-bottom: 14px;
+}
+
+.er-screening-details {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.er-screening-details summary {
+    color: var(--er-primary);
+    font-weight: 650;
+    cursor: pointer;
+    min-height: 44px;
+    line-height: 1.5;
+    padding-block: 10px;
+    border-top: 1px solid var(--er-border);
+}
+
+.er-screening-detail-body {
+    padding-top: 14px;
+}
+
+.er-screening-detail-body h4 {
+    margin: 16px 0 8px;
+    color: var(--er-navy);
+}
+
+.er-screening-list {
+    padding-left: 22px;
+    color: var(--er-text);
+    line-height: 1.8;
+}
+
+.er-screening-list li {
+    margin-bottom: 10px;
+}
+
+.er-screening-checklist {
+    max-width: 900px;
+}
+
+.er-screening-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--er-border);
+    border-radius: 8px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.er-screening-check input {
+    width: 19px;
+    height: 19px;
+    margin-top: 4px;
+    flex-shrink: 0;
+    accent-color: var(--er-primary);
+}
+
+.er-screening-check:focus-within {
+    outline: 2px solid var(--er-primary);
+    outline-offset: 2px;
+}
+
+.er-screening-check.is-selected {
+    background: #edf5f6;
+    border-color: var(--er-primary);
+}
+
+#er-screening-selected {
+    font-size: 14px;
+    color: var(--er-text);
+    margin-top: 16px;
+}
+
+@media(max-width:640px) {
+    .er-screening-filters {
+        flex-direction: column;
+    }
+
+    .er-screening-filters button {
+        width: 100%;
+    }
+}
+
+@media print {
+    body.er-screening-print .site-header,
+    body.er-screening-print .site-footer,
+    body.er-screening-print .er-contact-floating,
+    body.er-screening-print .skip-link,
+    body.er-screening-print
+    .er-screening-v2 > section:not(#er-screening-print-sheet) {
+        display: none !important;
+    }
+
+    body.er-screening-print
+    #er-screening-print-sheet:not([hidden]) {
+        display: block !important;
+        padding: 20px;
+        color: #000;
+    }
+
+    #er-screening-print-list li {
+        margin-bottom: 16px;
+    }
+}
