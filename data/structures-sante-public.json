@@ -1,0 +1,13 @@
+{
+    "schemaVersion":  "1.0.0",
+    "project":  "EchoRose",
+    "updatedAt":  "2026-12-07",
+    "scope":  {
+                  "country":  "RDC",
+                  "province":  "Haut-Katanga",
+                  "city":  "Lubumbashi"
+              },
+    "structures":  [
+
+                   ]
+}
