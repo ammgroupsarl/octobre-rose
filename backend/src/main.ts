@@ -1,0 +1,158 @@
+import 'reflect-metadata';
+
+import { ValidationPipe } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { ConfigService } from '@nestjs/config';
+
+import helmet from 'helmet';
+import express from 'express';
+
+import type {
+  Request,
+  Response,
+  NextFunction,
+} from 'express';
+
+import { AppModule } from './app.module';
+
+import {
+  configureSwagger,
+} from './common/swagger/swagger.config';
+
+import {
+  requestContextMiddleware,
+} from './common/middleware/request-context.middleware';
+
+import {
+  GlobalHttpExceptionFilter,
+} from './common/filters/http-exception.filter';
+
+import {
+  sendHttpError,
+} from './common/http/error-response';
+
+async function bootstrap(): Promise<void> {
+  const app = await NestFactory.create(AppModule, {
+    bodyParser: false,
+    abortOnError: false,
+    logger: ['log', 'warn'],
+  });
+
+  const config = app.get(ConfigService);
+
+  const port = config.getOrThrow<number>('PORT');
+  const host = config.getOrThrow<string>('HOST');
+
+  const origins = config
+    .getOrThrow<string>('CORS_ORIGINS')
+    .split(',')
+    .filter(Boolean);
+
+  app.getHttpAdapter()
+    .getInstance()
+    .disable('x-powered-by');
+
+  // Request ID must exist before CORS and parsing.
+  app.use(requestContextMiddleware);
+
+  app.use(
+    helmet({
+      strictTransportSecurity: false,
+    }),
+  );
+
+  app.enableCors({
+    origin: origins,
+    credentials: false,
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    exposedHeaders: ['X-Request-Id'],
+    maxAge: 600,
+  });
+
+  app.use(
+    express.json({
+      limit: '32kb',
+      strict: true,
+    }),
+  );
+
+  // Handle errors emitted before NestJS controllers.
+  app.use(
+    (
+      error: unknown,
+      _request: Request,
+      response: Response,
+      _next: NextFunction,
+    ): void => {
+      if (response.headersSent) {
+        if (!response.writableEnded) {
+          response.destroy();
+        }
+
+        return;
+      }
+
+      let status = 500;
+
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'type' in error
+      ) {
+        switch (error.type) {
+          case 'entity.too.large':
+            status = 413;
+            break;
+
+          case 'entity.parse.failed':
+          case 'request.aborted':
+          case 'request.size.invalid':
+            status = 400;
+            break;
+
+          case 'encoding.unsupported':
+          case 'charset.unsupported':
+            status = 415;
+            break;
+        }
+      }
+
+      sendHttpError(response, status);
+    },
+  );
+
+  app.useGlobalFilters(
+    new GlobalHttpExceptionFilter(),
+  );
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      transform: true,
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      forbidUnknownValues: true,
+      validationError: {
+        target: false,
+        value: false,
+      },
+    }),
+  );
+
+  app.setGlobalPrefix('api/v1');
+
+  configureSwagger(app);
+
+  app.enableShutdownHooks();
+
+  await app.listen(port, host);
+
+  console.log(
+    `ecorose API available at http://${host}:${port}/api/v1`,
+  );
+}
+
+bootstrap().catch(() => {
+  console.error('ecorose API startup failed');
+  process.exit(1);
+});
