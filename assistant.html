@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ecorose AI - Beta</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f4f7;color:#30252b;font-family:system-ui,sans-serif}
+main{max-width:760px;margin:auto;min-height:100dvh;background:white;display:flex;flex-direction:column}
+header{background:#a8346b;color:white;padding:24px}
+header h1{margin:10px 0;font-size:26px}
+header p{margin:0;font-size:13px}
+header a{color:white;text-decoration:none;font-size:13px}
+.beta{font-size:11px;border:1px solid white;border-radius:20px;padding:4px 9px}
+.notice{margin:16px;padding:14px;border-radius:12px;background:#f9edf3;font-size:13px;line-height:1.6}
+#messages{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px}
+.message{padding:15px;border-radius:16px;max-width:90%;line-height:1.65;font-size:15px}
+.bot{align-self:flex-start;background:#f5eff3}
+.user{align-self:flex-end;background:#a8346b;color:white}
+footer{position:sticky;bottom:0;padding:18px;background:white;border-top:1px solid #ead5df}
+button{border:1px solid #dab4c8;background:white;color:#a8346b;padding:12px;border-radius:12px;cursor:pointer;text-align:left;font-size:14px}
+.questions{display:grid;gap:8px}
+small{display:block;margin-top:14px;text-align:center;color:#75636d}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="index.html">Retour a ecorose</a>
+<h1>ecorose AI <span class="beta">BETA 0.1</span></h1>
+<p>Votre futur assistant d'information et d'orientation</p>
+</header>
+
+<div class="notice">
+Version de demonstration. Les reponses sont predefinies.
+Le moteur medical intelligent n'est pas encore active.
+Aucune donnee personnelle n'est collectee par cette interface.
+</div>
+
+<section id="messages" aria-live="polite">
+<div class="message bot">
+Bonjour, je suis ecorose AI.
+Decouvrez mes futures fonctionnalites en selectionnant
+une question ci-dessous.
+</div>
+</section>
+
+<footer>
+<div class="questions">
+<button data-id="0">Que pourras-tu faire ?</button>
+<button data-id="1">Comment fonctionnent tes sources ?</button>
+<button data-id="2">Pourras-tu orienter les patients ?</button>
+<button id="reset">Nouvelle conversation</button>
+</div>
+<small>ecorose AI - Prototype public de demonstration</small>
+</footer>
+</main>
+
+<script>
+const answers=[
+"Mon objectif est de faciliter l'acces aux informations sur les cancers, la prevention, le depistage et l'accompagnement. Je ne remplacerai pas un professionnel de sante.",
+"Mon futur moteur documentaire utilisera des connaissances selectionnees et validees, avec des references consultables. Cette fonctionnalite reste en preparation.",
+"Mon futur annuaire permettra de rechercher des structures de sante et des prestations verifiees. Aucune orientation individuelle n'est disponible dans cette demonstration."
+];
+
+const messages=document.getElementById("messages");
+
+function addMessage(text,role){
+ const div=document.createElement("div");
+ div.className="message "+role;
+ div.textContent=text;
+ messages.appendChild(div);
+ div.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+document.querySelectorAll("[data-id]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  addMessage(button.textContent,"user");
+  addMessage(answers[Number(button.dataset.id)],"bot");
+ });
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+ messages.replaceChildren();
+ addMessage("Bonjour, comment puis-je vous presenter ecorose AI ?","bot");
+});
+</script>
+</body>
+</html>
