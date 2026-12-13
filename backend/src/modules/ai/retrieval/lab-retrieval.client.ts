@@ -18,8 +18,7 @@ export interface LabSearchResult {
 }
 
 export class LabRetrievalClient {
-  private readonly base =
-    'http://127.0.0.1:3191';
+  private readonly base: string;
 
   constructor(
     private readonly token: string,
@@ -27,6 +26,36 @@ export class LabRetrievalClient {
     if (!/^[a-f0-9]{64}$/.test(token)) {
       throw new Error('Invalid retrieval token');
     }
+
+    const production = process.env.NODE_ENV === 'production';
+
+    if (!production) {
+      this.base = 'http://127.0.0.1:3191';
+      return;
+    }
+
+    if (process.env.RAILWAY_DEPLOYMENT !== 'true') {
+      throw new Error('Unsupported retrieval environment');
+    }
+
+    const url = new URL(
+      process.env.ECOROSE_RETRIEVAL_URL ?? '',
+    );
+
+    if (
+      url.protocol !== 'http:' ||
+      url.hostname !== 'ecorose-embeddings.railway.internal' ||
+      url.port !== '3191' ||
+      url.username !== '' ||
+      url.password !== '' ||
+      url.pathname !== '/' ||
+      url.search !== '' ||
+      url.hash !== ''
+    ) {
+      throw new Error('Invalid retrieval endpoint');
+    }
+
+    this.base = url.origin;
   }
 
   private async request(
