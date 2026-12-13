@@ -14,6 +14,8 @@ import type {
 } from 'express';
 
 import { AppModule } from './app.module';
+import { GeminiProvider } from './modules/ai/providers/gemini.provider';
+import { AiProviderError } from './modules/ai/interfaces/ai-provider.interface';
 
 import {
   configureSwagger,
@@ -146,6 +148,43 @@ async function bootstrap(): Promise<void> {
   app.enableShutdownHooks();
 
   await app.listen(port, host);
+
+  // Synthetic Gemini smoke test. No patient data.
+  if (
+    process.env.NODE_ENV === 'production' &&
+    process.env.RAILWAY_DEPLOYMENT === 'true' &&
+    process.env.ECOROSE_GEMINI_SMOKE === 'true'
+  ) {
+    void (async () => {
+      try {
+        const provider = new GeminiProvider(
+          process.env.GEMINI_API_KEY ?? '',
+          'gemini-3.1-flash-lite',
+          fetch,
+          15000,
+        );
+
+        const result = await provider.generate({
+          instructions: 'Reply with the single word PONG.',
+          message: 'PING',
+          maxOutputTokens: 64,
+        });
+
+        console.log(
+          result.text.trim() === 'PONG'
+            ? 'ECOROSE_GEMINI_SMOKE PASS'
+            : 'ECOROSE_GEMINI_SMOKE UNEXPECTED_RESPONSE',
+        );
+      } catch (error) {
+        console.warn(
+          'ECOROSE_GEMINI_SMOKE FAIL ' +
+          (error instanceof AiProviderError
+            ? error.code
+            : 'UNKNOWN'),
+        );
+      }
+    })();
+  }
 
   console.log(
     `ecorose API available at http://${host}:${port}/api/v1`,
