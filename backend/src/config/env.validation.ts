@@ -34,7 +34,14 @@ export function validateEnvironment(
   const host = String(config.HOST ?? '127.0.0.1');
 
   // Local-only policy until deployment approval.
-  if (host !== '127.0.0.1') {
+  const railwayDeployment =
+    nodeEnv === 'production' &&
+    config.RAILWAY_DEPLOYMENT === 'true';
+
+  if (
+    host !== '127.0.0.1' &&
+    !(railwayDeployment && host === '0.0.0.0')
+  ) {
     throw new Error('Only loopback binding is authorized');
   }
 
@@ -96,7 +103,9 @@ export function validateEnvironment(
     // No external origins during local development.
     if (
       !['localhost', '127.0.0.1', '[::1]']
-        .includes(parsed.hostname)
+        .includes(parsed.hostname) &&
+      !(railwayDeployment &&
+        origin === 'https://ecorose.fr')
     ) {
       throw new Error('External CORS origin not authorized');
     }

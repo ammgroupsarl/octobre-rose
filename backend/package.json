@@ -1,36 +1,37 @@
 {
-    "name":  "ecorose-backend",
-    "version":  "0.1.0",
-    "private":  true,
-    "description":  "ecorose health platform backend",
-    "license":  "UNLICENSED",
-    "packageManager":  "pnpm@10.11.1",
-    "scripts":  {
-                    "build":  "node scripts/build.cjs",
-                    "start":  "node dist/main.js",
-                    "start:dev":  "pnpm run build \u0026\u0026 node --watch dist/main.js",
-                    "test":  "node --test test/api.test.cjs",
-                    "typecheck":  "tsc --noEmit",
-                    "build:watch":  "tsc --watch --noEmitOnError",
-                    "test:all":  "node --test --test-concurrency=1 test/api.test.cjs test/security.test.cjs test/observability.test.cjs test/swagger.test.cjs"
-                },
-    "dependencies":  {
-                         "@nestjs/common":  "^11.0.0",
-                         "@nestjs/config":  "^4.0.4",
-                         "@nestjs/core":  "^11.0.0",
-                         "@nestjs/platform-express":  "^11.0.0",
-                         "@nestjs/swagger":  "^11.4.8",
-                         "@nestjs/throttler":  "^6.8.0",
-                         "class-transformer":  "~0.5.1",
-                         "class-validator":  "~0.14.4",
-                         "express":  "^5.2.1",
-                         "helmet":  "^8.3.1",
-                         "reflect-metadata":  "^0.2.2",
-                         "rxjs":  "^7.8.1"
-                     },
-    "devDependencies":  {
-                            "@types/express":  "^5.0.6",
-                            "@types/node":  "^26.0.0",
-                            "typescript":  "~5.9.3"
-                        }
+    "name": "ecorose-backend",
+    "version": "0.1.0",
+    "private": true,
+    "description": "ecorose health platform backend",
+    "license": "UNLICENSED",
+    "packageManager": "pnpm@10.11.1",
+    "scripts": {
+        "build": "node scripts/build.cjs",
+        "start": "node dist/main.js",
+        "start:dev": "pnpm run build && node --watch dist/main.js",
+        "test": "node --test test/api.test.cjs",
+        "typecheck": "tsc --noEmit",
+        "build:watch": "tsc --watch --noEmitOnError",
+        "test:all": "node --test --test-concurrency=1 test/api.test.cjs test/security.test.cjs test/observability.test.cjs test/swagger.test.cjs test/ai-provider.test.cjs test/ai-chat.service.test.cjs test/ai-internal.test.cjs test/ai-intelligence.test.cjs test/ai-question.test.cjs test/ai-context.test.cjs test/ai-context-integration.test.cjs test/ai-retrieval.test.cjs test/ai-rag-selection.test.cjs test/ai-rag-generation.test.cjs test/ai-rag-natural.test.cjs test/ai-rag-hybrid.test.cjs"
+    },
+    "dependencies": {
+        "@nestjs/common": "^11.0.0",
+        "@nestjs/config": "^4.0.4",
+        "@nestjs/core": "^11.0.0",
+        "@nestjs/platform-express": "^11.0.0",
+        "@nestjs/swagger": "^11.4.8",
+        "@nestjs/throttler": "^6.8.0",
+        "class-transformer": "~0.5.1",
+        "class-validator": "~0.14.4",
+        "express": "^5.2.1",
+        "helmet": "^8.3.1",
+        "mysql2": "3.26.6",
+        "reflect-metadata": "^0.2.2",
+        "rxjs": "^7.8.1"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.6",
+        "@types/node": "^26.0.0",
+        "typescript": "~5.9.3"
+    }
 }
