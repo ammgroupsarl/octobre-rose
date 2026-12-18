@@ -23,6 +23,21 @@ footer{position:sticky;bottom:0;padding:18px;background:white;border-top:1px sol
 button{border:1px solid #dab4c8;background:white;color:#a8346b;padding:12px;border-radius:12px;cursor:pointer;text-align:left;font-size:14px}
 .questions{display:grid;gap:8px}
 small{display:block;margin-top:14px;text-align:center;color:#75636d}
+#guide-options a{
+ display:block;
+ padding:12px;
+ background:white;
+ color:#a8346b;
+ border:1px solid #dab4c8;
+ border-radius:12px;
+ text-decoration:none;
+}
+#guide-options a:hover{
+ background:#f9edf3;
+}
+#guide-status{
+ font-size:13px;
+}
 </style>
 </head>
 <body>
@@ -45,6 +60,20 @@ Bonjour, je suis ecorose AI.
 Decouvrez mes futures fonctionnalites en selectionnant
 une question ci-dessous.
 </div>
+</section>
+
+<section class="notice" id="live-guide">
+<h2>Acceder aux ressources</h2>
+<p id="guide-status" role="status">
+Connexion au service ecorose...
+</p>
+<nav id="guide-options" class="questions">
+<a href="cancers.html">Comprendre les cancers</a>
+<a href="prevention.html">Prevention et depistage</a>
+<a href="orientation.html">Trouver des soins</a>
+<a href="preparer-consultation.html">Preparer ma consultation</a>
+<a href="soutien.html">Trouver du soutien</a>
+</nav>
 </section>
 
 <footer>
@@ -87,5 +116,6 @@ document.getElementById("reset").addEventListener("click",()=>{
  addMessage("Bonjour, comment puis-je vous presenter ecorose AI ?","bot");
 });
 </script>
+<script src="assistant-guide.js" defer></script>
 </body>
 </html>
