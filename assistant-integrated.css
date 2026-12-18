@@ -1,0 +1,90 @@
+.eco-ai-trigger {
+    position: fixed;
+    left: 16px;
+    bottom: 20px;
+    z-index: 50;
+    padding: 14px 18px;
+    background: #153e58;
+    color: white;
+    border-radius: 28px;
+    text-decoration: none;
+    font: 650 14px/1.4 system-ui,sans-serif;
+    box-shadow: 0 5px 20px #153e5830;
+}
+
+#eco-ai-dialog {
+    box-sizing: border-box;
+    position: fixed;
+    inset: auto auto 16px 16px;
+    margin: 0;
+    padding: 0;
+    width: min(440px, calc(100% - 32px));
+    max-width: none;
+    height: min(720px, calc(100dvh - 32px));
+    max-height: none;
+    border: 1px solid #dce7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    color: #153e58;
+    box-shadow: 0 12px 40px #153e5830;
+}
+
+#eco-ai-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+#eco-ai-dialog::backdrop {
+    background: #153e5840;
+}
+
+.eco-ai-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: #153e58;
+    color: white;
+    font: 600 15px system-ui,sans-serif;
+}
+
+.eco-ai-header button {
+    padding: 8px 12px;
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+}
+
+#eco-ai-dialog iframe {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    border: 0;
+    background: white;
+}
+
+@media(max-width:600px) {
+    .eco-ai-trigger {
+        left: 14px;
+        bottom: 14px;
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    #eco-ai-dialog {
+        inset: auto 8px 8px 8px;
+        width: calc(100% - 16px);
+        height: calc(100dvh - 16px);
+    }
+}
+
+@media print {
+    .eco-ai-trigger, #eco-ai-dialog {
+        display: none !important;
+    }
+}
