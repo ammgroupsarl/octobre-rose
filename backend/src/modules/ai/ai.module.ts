@@ -1,3 +1,4 @@
+import { AiOrientationController } from './ai-orientation.controller';
 import { LabRetrievalController } from './retrieval/lab-retrieval.controller';
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -21,6 +22,7 @@ import { MockProvider } from './providers/mock.provider';
 @Module({
   controllers: [LabRetrievalController, 
     AiController,
+    AiOrientationController,
     AiChatController,
   ],
   providers: [
