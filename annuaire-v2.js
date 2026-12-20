@@ -19,6 +19,8 @@
     const serviceLabels = {
         consultation: "Consultation",
         laboratory: "Laboratoire",
+        diagnosis: "Diagnostic",
+        treatment: "Traitement",
         imaging: "Imagerie médicale",
         oncology: "Oncologie",
         screening: "Dépistage",
@@ -142,7 +144,8 @@
 
             (!controls.service.value ||
                 services.some(service =>
-                    service.category === controls.service.value
+                    service.category === controls.service.value ||
+                    service.id === controls.service.value
                 )) &&
 
             (!controls.level.value ||
@@ -224,9 +227,11 @@
 
         card.append(element(
             "p",
-            structure.partnership.status === "active"
-                ? "Partenaire ÉchoRose"
-                : "Aucun partenariat actif déclaré."
+            structure.fromVerifiedApi
+                ? "Partenariat : non renseigné dans le référentiel public."
+                : structure.partnership.status === "active"
+                    ? "Partenaire ecorose"
+                    : "Aucun partenariat actif déclaré."
         ));
 
         const details = element("details");
@@ -236,19 +241,14 @@
             "Sources et informations complémentaires"
         ));
 
-        details.append(element(
-            "p",
-            "Dernier recensement : " +
-                structure.verification.recordedAt
-        ));
-
-        details.append(element(
-            "p",
-            structure.verification.confirmedAt
-                ? "Confirmation directe : " +
-                    structure.verification.confirmedAt
-                : "Confirmation directe en attente."
-        ));
+        if (structure.fromVerifiedApi) {
+            details.append(element("p", "Publication autorisée dans le référentiel public."));
+        } else {
+            details.append(element("p", "Dernier recensement : " + structure.verification.recordedAt));
+            details.append(element("p", structure.verification.confirmedAt
+                ? "Confirmation directe : " + structure.verification.confirmedAt
+                : "Confirmation directe en attente."));
+        }
 
         const list = element("ul");
 
@@ -363,32 +363,21 @@
                 );
             }
 
-            // Les brouillons ne sont demandes qu'en local.
-            const endpoint = localPreview
-                ? "data/structures-sante.json"
-                : "data/structures-sante-public.json";
-
-            const response = await fetch(endpoint, {
-                cache: "no-store"
-            });
-
-            if (!response.ok) {
-                throw new Error("Catalogue indisponible.");
+            let catalogue = [];
+            if (localPreview) {
+                // Preserve the existing local-only preview.
+                const response = await fetch("data/structures-sante.json", { cache: "no-store" });
+                if (!response.ok) throw new Error("Catalogue local indisponible.");
+                const catalog = await response.json();
+                if (!Array.isArray(catalog.structures)) throw new Error("Catalogue incorrect.");
+                structures = catalog.structures.filter(s =>
+                    s.publicationStatus === "published" || s.publicationStatus === "draft");
+            } else {
+                // Production never falls back to draft or static facility records.
+                const data = await window.EcoroseOrientation.load();
+                catalogue = data.catalogue;
+                structures = window.EcoroseOrientation.toStructures(data);
             }
-
-            const catalog = await response.json();
-
-            if (!Array.isArray(catalog.structures)) {
-                throw new Error("Format de catalogue incorrect.");
-            }
-
-            structures = catalog.structures.filter(s =>
-
-                s.publicationStatus === "published" ||
-
-                (localPreview &&
-                    s.publicationStatus === "draft")
-            );
 
             $("er-preview-notice").hidden = !localPreview;
 
@@ -407,6 +396,10 @@
                     visibleServices(s).map(v => v.category)
                 ),
                 serviceLabels);
+
+            if (!localPreview) {
+                window.EcoroseOrientation.addCatalogue(controls.service, catalogue);
+            }
 
             applyUrlFilters();
 

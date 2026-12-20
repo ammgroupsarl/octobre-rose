@@ -68,6 +68,7 @@ une question ci-dessous.
 <p id="guide-status" role="status">
 Connexion au service ecorose...
 </p>
+<p data-ecorose-orientation-status role="status">Chargement du catalogue d’orientation...</p>
 <nav id="guide-options" class="questions">
 <a href="cancers.html">Comprendre les cancers</a>
 <a href="prevention.html">Prevention et depistage</a>
@@ -92,7 +93,7 @@ Connexion au service ecorose...
 const answers=[
 "Mon objectif est de faciliter l'acces aux informations sur les cancers, la prevention, le depistage et l'accompagnement. Je ne remplacerai pas un professionnel de sante.",
 "Mon futur moteur documentaire utilisera des connaissances selectionnees et validees, avec des references consultables. Cette fonctionnalite reste en preparation.",
-"Mon futur annuaire permettra de rechercher des structures de sante et des prestations verifiees. Aucune orientation individuelle n'est disponible dans cette demonstration."
+"Le catalogue des prestations est disponible dans la rubrique Trouver des soins. Les structures ne sont publiees qu'apres verification. Je ne fournis pas d'orientation medicale individuelle."
 ];
 
 const messages=document.getElementById("messages");
@@ -118,5 +119,6 @@ document.getElementById("reset").addEventListener("click",()=>{
 });
 </script>
 <script src="assistant-guide.js" defer></script>
+<script src="orientation-api.js?v=1.0" defer></script>
 </body>
 </html>
