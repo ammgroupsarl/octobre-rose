@@ -33,6 +33,19 @@
 
     let previousFocus = null;
 
+    // The host page only supplies a fixed public topic identifier.
+    const pageTopics = Object.freeze({
+        "cancer-sein.html": "M01",
+        "cancer-col-uterus.html": "M02",
+        "cancer-colorectal.html": "M03",
+        "cancer-prostate.html": "M04",
+        "cancer-poumon.html": "M05",
+        "antecedents-familiaux.html": "M06",
+        "soutien.html": "M07"
+    });
+    const page = window.location.pathname.split("/").pop();
+    const initialTopic = Object.hasOwn(pageTopics, page) ? pageTopics[page] : null;
+
     document.addEventListener("click", function (event) {
         const link = event.target.closest('a[href="assistant.html"]');
 
@@ -47,7 +60,7 @@
         previousFocus = link;
 
         if (!frame.hasAttribute("src")) {
-            frame.src = "assistant.html";
+            frame.src = initialTopic ? "assistant.html?topic=" + initialTopic : "assistant.html";
         }
 
         if (!dialog.open) dialog.showModal();

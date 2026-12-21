@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ecorose AI — Assistant d’orientation V1</title>
+<title>ecorose AI — Assistant d’orientation</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f8fa;color:#153e58;font-family:system-ui,sans-serif}
@@ -20,7 +20,7 @@ header a{color:white;text-decoration:none;font-size:13px}
 .message{padding:15px;border-radius:16px;max-width:90%;line-height:1.65;font-size:15px}
 .bot{align-self:flex-start;background:#f3f8fa}
 .user{align-self:flex-end;background:#153e58;color:white}
-footer{position:sticky;bottom:0;padding:18px;background:white;border-top:1px solid #dce7eb}
+footer{position:relative;padding:18px;background:white;border-top:1px solid #dce7eb}
 button{border:1px solid #dce7eb;background:white;color:#153e58;padding:12px;border-radius:12px;cursor:pointer;text-align:left;font-size:14px}
 .questions{display:grid;gap:8px}
 small{display:block;margin-top:14px;text-align:center;color:#75636d}
@@ -36,9 +36,18 @@ small{display:block;margin-top:14px;text-align:center;color:#75636d}
 #guide-options a:hover{
  background:#edf5f6;
 }
-#guide-status{
- font-size:13px;
-}
+#guide-status{font-size:13px}
+#topic-panel{margin:0 16px 16px;padding:16px;border:1px solid #dce7eb;border-radius:16px;background:white}
+#topic-panel h2{font-size:17px;margin:0 0 12px}
+#topic-panel label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+#topic-select{width:100%;min-height:44px;padding:10px;border:1px solid #bacdd5;border-radius:10px;background:white;color:#153e58;font:inherit}
+#topic-question{font-size:14px;line-height:1.5;margin:12px 0}
+#topic-open{width:100%;background:#153e58;color:white;text-align:center;min-height:44px}
+#topic-open:disabled{opacity:.45;cursor:default}
+.topic-resource{display:inline-block;margin-top:10px;border-radius:10px;background:#153e58;color:white;padding:10px 14px;text-decoration:none;font-weight:600}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #57a1b5;outline-offset:3px}
+@media(max-width:480px){header{padding:18px}#messages{padding:14px}.notice{margin:12px}#topic-panel{margin:0 12px 12px}}
+
 </style>
 </head>
 <body>
@@ -50,13 +59,30 @@ small{display:block;margin-top:14px;text-align:center;color:#75636d}
 </header>
 
 <div class="notice">
-Version 1 : guide de navigation et catalogue d’orientation. Les réponses aux questions ci-dessous sont prédéfinies. Les réponses médicales générées par IA ne sont pas encore activées. Ce service ne fournit ni diagnostic ni prescription. Ne communiquez aucune donnée personnelle de santé.
+Guide de navigation et d’orientation. Les parcours vous dirigent vers les ressources existantes. Les réponses médicales générées par IA ne sont pas encore activées. Aucun diagnostic ni prescription. Ne communiquez aucune donnée personnelle de santé.
 </div>
 
 <section id="messages" aria-live="polite">
 <div class="message bot">
 Bonjour, je suis ecorose AI. Je vous aide à retrouver les ressources de la plateforme. Choisissez un parcours ou une question ci-dessous.
 </div>
+</section>
+
+<section id="topic-panel" aria-labelledby="topic-heading">
+<h2 id="topic-heading">Explorer un sujet</h2>
+<label for="topic-select">Choisir un thème</label>
+<select id="topic-select">
+<option value="">Sélectionner un sujet</option>
+<option value="M01">Cancer du sein</option>
+<option value="M02">Cancer du col de l’utérus</option>
+<option value="M03">Cancer colorectal</option>
+<option value="M04">Cancer de la prostate</option>
+<option value="M05">Cancer du poumon</option>
+<option value="M06">Antécédents familiaux</option>
+<option value="M07">Soutien</option>
+</select>
+<p id="topic-question" aria-live="polite">Choisissez un sujet pour retrouver la fiche correspondante.</p>
+<button id="topic-open" type="button" disabled>Trouver l’information</button>
 </section>
 
 <section class="notice" id="live-guide">
@@ -114,6 +140,7 @@ document.getElementById("reset").addEventListener("click",()=>{
  addMessage("Bonjour, choisissez un parcours ou une question pour découvrir les ressources d’ecorose.","bot");
 });
 </script>
+<script src="assistant-topics.js?v=1" defer></script>
 <script src="assistant-guide.js" defer></script>
 <script src="orientation-api.js?v=1.0" defer></script>
 </body>
