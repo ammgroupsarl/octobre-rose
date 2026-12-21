@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ecorose AI - Beta</title>
+<title>ecorose AI — Assistant d’orientation V1</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f8fa;color:#153e58;font-family:system-ui,sans-serif}
@@ -44,56 +44,52 @@ small{display:block;margin-top:14px;text-align:center;color:#75636d}
 <body>
 <main>
 <header>
-<a href="index.html">Retour a ecorose</a>
-<h1>ecorose AI <span class="beta">BETA 0.1</span></h1>
-<p>Votre futur assistant d'information et d'orientation</p>
+<a href="index.html">Retour à ecorose</a>
+<h1>ecorose AI <span class="beta">V1.0</span></h1>
+<p>Votre assistant d’information et d’orientation</p>
 </header>
 
 <div class="notice">
-Version de demonstration. Les reponses sont predefinies.
-Le moteur medical intelligent n'est pas encore active.
-Aucune donnee personnelle n'est collectee par cette interface.
+Version 1 : guide de navigation et catalogue d’orientation. Les réponses aux questions ci-dessous sont prédéfinies. Les réponses médicales générées par IA ne sont pas encore activées. Ce service ne fournit ni diagnostic ni prescription. Ne communiquez aucune donnée personnelle de santé.
 </div>
 
 <section id="messages" aria-live="polite">
 <div class="message bot">
-Bonjour, je suis ecorose AI.
-Decouvrez mes futures fonctionnalites en selectionnant
-une question ci-dessous.
+Bonjour, je suis ecorose AI. Je vous aide à retrouver les ressources de la plateforme. Choisissez un parcours ou une question ci-dessous.
 </div>
 </section>
 
 <section class="notice" id="live-guide">
-<h2>Acceder aux ressources</h2>
+<h2>Accéder aux ressources</h2>
 <p id="guide-status" role="status">
 Connexion au service ecorose...
 </p>
 <p data-ecorose-orientation-status role="status">Chargement du catalogue d’orientation...</p>
 <nav id="guide-options" class="questions">
 <a href="cancers.html">Comprendre les cancers</a>
-<a href="prevention.html">Prevention et depistage</a>
+<a href="prevention.html">Prévention et dépistage</a>
 <a href="orientation.html">Trouver des soins</a>
-<a href="preparer-consultation.html">Preparer ma consultation</a>
+<a href="preparer-consultation.html">Préparer ma consultation</a>
 <a href="soutien.html">Trouver du soutien</a>
 </nav>
 </section>
 
 <footer>
 <div class="questions">
-<button data-id="0">Que pourras-tu faire ?</button>
+<button data-id="0">Comment peux-tu m’aider ?</button>
 <button data-id="1">Comment fonctionnent tes sources ?</button>
-<button data-id="2">Pourras-tu orienter les patients ?</button>
+<button data-id="2">Comment trouver des soins ?</button>
 <button id="reset">Nouvelle conversation</button>
 </div>
-<small>ecorose AI - Prototype public de demonstration</small>
+<small>ecorose AI — Guide d’information et d’orientation</small>
 </footer>
 </main>
 
 <script>
 const answers=[
-"Mon objectif est de faciliter l'acces aux informations sur les cancers, la prevention, le depistage et l'accompagnement. Je ne remplacerai pas un professionnel de sante.",
-"Mon futur moteur documentaire utilisera des connaissances selectionnees et validees, avec des references consultables. Cette fonctionnalite reste en preparation.",
-"Le catalogue des prestations est disponible dans la rubrique Trouver des soins. Les structures ne sont publiees qu'apres verification. Je ne fournis pas d'orientation medicale individuelle."
+"Je vous aide à accéder aux ressources sur les cancers, la prévention, le dépistage et l’accompagnement. Je ne remplace pas un professionnel de santé.",
+"Les ressources du site sont accessibles depuis les parcours proposés. Le moteur de réponses médicales sourcées reste en préparation et sera activé après validation des connaissances.",
+"Le catalogue des prestations est disponible dans la rubrique Trouver des soins. Les structures ne sont publiées qu’après vérification et autorisation. Je ne fournis pas d’orientation médicale individuelle."
 ];
 
 const messages=document.getElementById("messages");
@@ -115,7 +111,7 @@ document.querySelectorAll("[data-id]").forEach(button=>{
 
 document.getElementById("reset").addEventListener("click",()=>{
  messages.replaceChildren();
- addMessage("Bonjour, comment puis-je vous presenter ecorose AI ?","bot");
+ addMessage("Bonjour, choisissez un parcours ou une question pour découvrir les ressources d’ecorose.","bot");
 });
 </script>
 <script src="assistant-guide.js" defer></script>
