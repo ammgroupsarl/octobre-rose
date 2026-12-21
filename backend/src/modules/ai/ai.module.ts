@@ -1,3 +1,4 @@
+import { DraftDocumentaryService } from './retrieval/draft-documentary.service';
 import { AiOrientationController } from './ai-orientation.controller';
 import { LabRetrievalController } from './retrieval/lab-retrieval.controller';
 import { Module } from '@nestjs/common';
@@ -53,6 +54,7 @@ import { MockProvider } from './providers/mock.provider';
     },
     AiInternalGuard,
     AiChatService,
+    DraftDocumentaryService,
   ],
 })
 export class AiModule {}
