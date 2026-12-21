@@ -1,3 +1,4 @@
+import { DraftConversationService } from './retrieval/draft-conversation.service';
 import { DraftDocumentaryService } from './retrieval/draft-documentary.service';
 import { AiOrientationController } from './ai-orientation.controller';
 import { LabRetrievalController } from './retrieval/lab-retrieval.controller';
@@ -55,6 +56,12 @@ import { MockProvider } from './providers/mock.provider';
     AiInternalGuard,
     AiChatService,
     DraftDocumentaryService,
+    {
+      provide: DraftConversationService,
+      inject: [DraftDocumentaryService],
+      useFactory: (documentary: DraftDocumentaryService) =>
+        new DraftConversationService(documentary),
+    },
   ],
 })
 export class AiModule {}
