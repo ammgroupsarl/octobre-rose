@@ -1,3 +1,4 @@
+import { PublicDocumentaryController } from './retrieval/public-documentary.controller';
 import { DraftConversationService } from './retrieval/draft-conversation.service';
 import { DraftDocumentaryService } from './retrieval/draft-documentary.service';
 import { AiOrientationController } from './ai-orientation.controller';
@@ -26,6 +27,7 @@ import { MockProvider } from './providers/mock.provider';
     AiController,
     AiOrientationController,
     AiChatController,
+    PublicDocumentaryController,
   ],
   providers: [
     {
