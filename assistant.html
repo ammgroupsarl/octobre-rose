@@ -46,6 +46,7 @@ small{display:block;margin-top:14px;text-align:center;color:#75636d}
 #topic-open:disabled{opacity:.45;cursor:default}
 .topic-resource{display:inline-block;margin-top:10px;border-radius:10px;background:#153e58;color:white;padding:10px 14px;text-decoration:none;font-weight:600}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #57a1b5;outline-offset:3px}
+.topic-sources{margin-top:12px;font-size:13px}.topic-sources a{display:block;margin-top:5px;color:#153e58;text-decoration:underline}.topic-disclaimer{font-size:12px;margin:10px 0 0}
 @media(max-width:480px){header{padding:18px}#messages{padding:14px}.notice{margin:12px}#topic-panel{margin:0 12px 12px}}
 
 </style>
@@ -59,7 +60,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #57a
 </header>
 
 <div class="notice">
-Guide de navigation et d’orientation. Les parcours vous dirigent vers les ressources existantes. Les réponses médicales générées par IA ne sont pas encore activées. Aucun diagnostic ni prescription. Ne communiquez aucune donnée personnelle de santé.
+Guide de navigation et d’orientation. Les parcours vous dirigent vers les ressources existantes. Lorsque disponibles, des extraits documentaires accompagnés de sources complètent ces parcours. Aucune réponse médicale libre n’est générée. Aucun diagnostic ni prescription. Ne communiquez aucune donnée personnelle de santé.
 </div>
 
 <section id="messages" aria-live="polite">
@@ -114,7 +115,7 @@ Connexion au service ecorose...
 <script>
 const answers=[
 "Je vous aide à accéder aux ressources sur les cancers, la prévention, le dépistage et l’accompagnement. Je ne remplace pas un professionnel de santé.",
-"Les ressources du site sont accessibles depuis les parcours proposés. Le moteur de réponses médicales sourcées reste en préparation et sera activé après validation des connaissances.",
+"Les ressources du site sont accessibles depuis les parcours proposés. Les extraits documentaires disponibles reproduisent des passages sélectionnés et renvoient vers leurs sources.",
 "Le catalogue des prestations est disponible dans la rubrique Trouver des soins. Les structures ne sont publiées qu’après vérification et autorisation. Je ne fournis pas d’orientation médicale individuelle."
 ];
 
@@ -140,7 +141,7 @@ document.getElementById("reset").addEventListener("click",()=>{
  addMessage("Bonjour, choisissez un parcours ou une question pour découvrir les ressources d’ecorose.","bot");
 });
 </script>
-<script src="assistant-topics.js?v=1" defer></script>
+<script src="assistant-topics.js?v=2" defer></script>
 <script src="assistant-guide.js" defer></script>
 <script src="orientation-api.js?v=1.0" defer></script>
 </body>
