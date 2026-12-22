@@ -7,66 +7,95 @@
 <meta name="robots" content="noindex">
 <title>ecorose AI — Assistant d’orientation</title>
 <style>
+:root{color-scheme:light;--ink:#153e58;--muted:#506575;--line:#dce7eb;--soft:#f3f8fa;--accent:#176b76;--surface:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:#f3f8fa;color:#153e58;font-family:system-ui,sans-serif}
-main{max-width:760px;margin:auto;min-height:100dvh;background:white;display:flex;flex-direction:column}
-header{background:#153e58;color:white;padding:24px}
-header h1{margin:10px 0;font-size:26px}
-header p{margin:0;font-size:13px}
-header a{color:white;text-decoration:none;font-size:13px}
-.beta{font-size:11px;border:1px solid white;border-radius:20px;padding:4px 9px}
-.notice{margin:16px;padding:14px;border-radius:12px;background:#edf5f6;font-size:13px;line-height:1.6}
-#messages{flex:1;padding:20px;display:flex;flex-direction:column;gap:14px}
-.message{padding:15px;border-radius:16px;max-width:90%;line-height:1.65;font-size:15px}
-.bot{align-self:flex-start;background:#f3f8fa}
-.user{align-self:flex-end;background:#153e58;color:white}
-footer{position:relative;padding:18px;background:white;border-top:1px solid #dce7eb}
-button{border:1px solid #dce7eb;background:white;color:#153e58;padding:12px;border-radius:12px;cursor:pointer;text-align:left;font-size:14px}
+body{margin:0;background:#f3f8fa;color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1160px;margin:auto;min-height:100dvh;padding:24px}
+header{background:var(--ink);color:white;padding:23px 26px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+header h1{margin:5px 0;font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;line-height:1.2}
+header p{margin:0;font-size:14px;color:#d9e8ef}
+header a{color:#fff;text-decoration:none;font-size:13px}
+header a:hover{text-decoration:underline}
+.beta{display:inline-block;vertical-align:middle;font-size:11px;font-weight:600;letter-spacing:0;border:1px solid #b6d4e1;border-radius:20px;padding:3px 8px}
+header #reset{background:transparent;color:white;border-color:#9bb9c7;white-space:nowrap;text-align:center}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:18px;margin-top:18px;align-items:start}
+.chat-card,.side-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;min-width:0}
+.chat-card{display:flex;flex-direction:column;overflow:hidden}
+.notice{padding:12px 16px;background:#edf5f6;font-size:13px;line-height:1.55}
+.chat-card>.notice{border-bottom:1px solid var(--line)}
+#messages{min-height:230px;height:clamp(230px,38dvh,440px);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain;scrollbar-gutter:stable}
+.message{padding:14px 16px;border-radius:16px;max-width:95%;line-height:1.65;font-size:15px;overflow-wrap:anywhere;flex-shrink:0}
+.bot{align-self:flex-start;background:var(--soft);border:1px solid #e5edf0;border-top-left-radius:5px}
+.user{align-self:flex-end;background:var(--ink);color:#fff;border-top-right-radius:5px}
+button{border:1px solid var(--line);background:white;color:var(--ink);padding:11px 13px;border-radius:10px;cursor:pointer;text-align:left;font:inherit;font-size:14px;min-height:44px}
+button:hover:not(:disabled){border-color:#8eb5c0}
+button:disabled{cursor:default}
 .questions{display:grid;gap:8px}
-small{display:block;margin-top:14px;text-align:center;color:#75636d}
-#guide-options a{
- display:block;
- padding:12px;
- background:white;
- color:#153e58;
- border:1px solid #dce7eb;
- border-radius:12px;
- text-decoration:none;
-}
-#guide-options a:hover{
- background:#edf5f6;
-}
-#guide-status{font-size:13px}
-#reviewed-panel,#topic-panel{margin:0 16px 16px;padding:16px;border:1px solid #dce7eb;border-radius:16px;background:white}
-#reviewed-panel h2,#topic-panel h2{font-size:17px;margin:0 0 12px}
+small{display:block;margin:16px 0 0;text-align:center;color:var(--muted);font-size:12px}
+#guide-options a{display:block;padding:10px 12px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:14px}
+#guide-options a:hover{background:#edf5f6}
+#guide-status,[data-ecorose-orientation-status]{font-size:12px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+#reviewed-panel{padding:16px;border-top:1px solid var(--line);background:#fff}
+#topic-panel,#live-guide,.help-panel{padding:16px}
+#live-guide{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:16px;margin:0 0 12px;letter-spacing:-.01em}
 #reviewed-panel label,#topic-panel label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-#reviewed-doc,#reviewed-intent,#topic-select{width:100%;min-height:44px;padding:10px;border:1px solid #bacdd5;border-radius:10px;background:white;color:#153e58;font:inherit}
+#reviewed-doc,#reviewed-intent,#topic-select{width:100%;min-height:44px;padding:10px;border:1px solid #bacdd5;border-radius:10px;background:white;color:var(--ink);font:inherit}
 #topic-question{font-size:14px;line-height:1.5;margin:12px 0}
-#reviewed-open,#topic-open{width:100%;background:#153e58;color:white;text-align:center;min-height:44px}
-#reviewed-open:disabled,#topic-open:disabled{opacity:.45;cursor:default}
-.topic-resource{display:inline-block;margin-top:10px;border-radius:10px;background:#153e58;color:white;padding:10px 14px;text-decoration:none;font-weight:600}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #57a1b5;outline-offset:3px}
-.topic-sources{margin-top:12px;font-size:13px}.topic-sources a{display:block;margin-top:5px;color:#153e58;text-decoration:underline}.topic-disclaimer{font-size:12px;margin:10px 0 0}
-.language-row{display:flex;gap:8px;align-items:stretch}.language-row input{min-width:0;flex:1;min-height:44px;padding:10px;border:1px solid #bacdd5;border-radius:10px;color:#153e58;font:inherit}.language-row button{background:#153e58;color:white;font-weight:600;text-align:center}.language-help,#language-status{font-size:13px;line-height:1.5;margin:8px 0}#language-status:empty{display:none}#language-status{color:#8a2638}#guided-options{margin-top:14px}#guided-options summary{cursor:pointer;font-weight:600;font-size:14px;margin-bottom:12px}
-@media(max-width:480px){header{padding:18px}#messages{padding:14px}.notice{margin:12px}#reviewed-panel,#topic-panel{margin:0 12px 12px}}
-
+#reviewed-open,#topic-open{width:100%;background:var(--ink);color:white;text-align:center;min-height:44px}
+#reviewed-open:disabled,#topic-open:disabled{opacity:.45}
+.topic-resource{display:table;margin-top:12px;border:1px solid #9dbec8;border-radius:8px;background:white;color:var(--ink);padding:9px 12px;text-decoration:none;font-size:13px;font-weight:600;max-width:100%}
+.topic-resource:hover{background:#eaf3f6;text-decoration:underline}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #258797;outline-offset:3px}
+.topic-sources{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.topic-sources a{display:block;margin-top:5px;color:var(--ink);text-decoration:underline;font-weight:400}
+.topic-disclaimer{font-size:12px;margin:10px 0 0;color:var(--muted)}
+.language-row{display:flex;gap:8px;align-items:stretch}
+.language-row input{min-width:0;flex:1;min-height:48px;padding:10px 12px;border:1px solid #bacdd5;border-radius:10px;color:var(--ink);font:inherit;font-size:16px}
+.language-row button{background:var(--ink);color:white;font-weight:600;text-align:center;padding-inline:18px}
+.language-help,#language-status{font-size:12px;line-height:1.5;margin:8px 0 0;color:var(--muted)}
+#language-status:empty{display:none}
+#language-status{color:#8a2638;background:#fff4f5;border-radius:8px;padding:9px}
+#guided-options{margin-top:14px}
+#guided-options summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--accent)}
+#guided-options[open] summary{margin-bottom:12px}
+@media(max-width:760px){
+ main{padding:12px}
+ header{padding:16px;border-radius:14px;gap:10px;align-items:flex-start}
+ header h1{font-size:23px}
+ header p{font-size:12px}
+ header #reset{font-size:12px;white-space:normal;max-width:110px;padding:8px}
+ .workspace{grid-template-columns:1fr;gap:12px;margin-top:12px}
+ #messages{min-height:180px;height:clamp(180px,35dvh,360px);padding:12px;scrollbar-gutter:auto}
+ .message{max-width:98%;padding:11px 12px}
+ .chat-card>.notice{padding:10px 12px;font-size:12px}
+ #reviewed-panel{padding:12px}
+ .language-row button{padding-inline:12px}
+}
+@media(max-width:350px){main{padding:8px}header{padding:12px}.language-row{gap:5px}.language-row button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main>
 <header>
+<div>
 <a href="index.html">Retour à ecorose</a>
 <h1>ecorose AI <span class="beta">V1.0</span></h1>
 <p>Votre assistant d’information et d’orientation</p>
+</div>
+<button id="reset" type="button">Nouvelle conversation</button>
 </header>
+<div class="workspace">
+<div class="chat-card">
 
 <div class="notice">
-Guide de navigation et d’orientation. Les parcours vous dirigent vers les ressources existantes. Lorsque disponibles, des extraits documentaires accompagnés de sources complètent ces parcours. Aucune réponse médicale libre n’est générée. Aucun diagnostic ni prescription. Ne communiquez aucune donnée personnelle de santé.
+Information générale et extraits documentaires avec références lorsqu’ils sont disponibles. Aucun diagnostic, aucune prescription ni génération médicale libre. Ne saisissez aucune donnée personnelle de santé.
 </div>
 
-<section id="messages" aria-live="polite">
+<section id="messages" role="log" aria-label="Conversation" aria-live="polite" tabindex="0">
 <div class="message bot">
-Bonjour, je suis ecorose AI. Je vous aide à retrouver les ressources de la plateforme. Posez une question générale ou choisissez un parcours ci-dessous.
+Bonjour, je suis ecorose AI. Posez une question générale sur les cancers ou choisissez un sujet pour retrouver les ressources de la plateforme.
 </div>
 </section>
 
@@ -103,6 +132,8 @@ Bonjour, je suis ecorose AI. Je vous aide à retrouver les ressources de la plat
 </details>
 </section>
 
+</div>
+<aside class="side-card" aria-label="Ressources et aide">
 <section id="topic-panel" aria-labelledby="topic-heading">
 <h2 id="topic-heading">Questions rapides</h2>
 <label for="topic-select">Choisir un thème</label>
@@ -135,15 +166,17 @@ Connexion au service ecorose...
 </nav>
 </section>
 
-<footer>
+<section class="help-panel" aria-labelledby="help-heading">
+<h2 id="help-heading">À propos de l’assistant</h2>
 <div class="questions">
 <button data-id="0">Comment peux-tu m’aider ?</button>
 <button data-id="1">Comment fonctionnent tes sources ?</button>
 <button data-id="2">Comment trouver des soins ?</button>
-<button id="reset">Nouvelle conversation</button>
+</div>
+</section>
+</aside>
 </div>
 <small>ecorose AI — Guide d’information et d’orientation</small>
-</footer>
 </main>
 
 <script>
