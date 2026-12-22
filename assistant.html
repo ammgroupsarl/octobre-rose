@@ -37,17 +37,17 @@ small{display:block;margin-top:14px;text-align:center;color:#75636d}
  background:#edf5f6;
 }
 #guide-status{font-size:13px}
-#topic-panel{margin:0 16px 16px;padding:16px;border:1px solid #dce7eb;border-radius:16px;background:white}
-#topic-panel h2{font-size:17px;margin:0 0 12px}
-#topic-panel label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-#topic-select{width:100%;min-height:44px;padding:10px;border:1px solid #bacdd5;border-radius:10px;background:white;color:#153e58;font:inherit}
+#reviewed-panel,#topic-panel{margin:0 16px 16px;padding:16px;border:1px solid #dce7eb;border-radius:16px;background:white}
+#reviewed-panel h2,#topic-panel h2{font-size:17px;margin:0 0 12px}
+#reviewed-panel label,#topic-panel label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+#reviewed-doc,#reviewed-intent,#topic-select{width:100%;min-height:44px;padding:10px;border:1px solid #bacdd5;border-radius:10px;background:white;color:#153e58;font:inherit}
 #topic-question{font-size:14px;line-height:1.5;margin:12px 0}
-#topic-open{width:100%;background:#153e58;color:white;text-align:center;min-height:44px}
-#topic-open:disabled{opacity:.45;cursor:default}
+#reviewed-open,#topic-open{width:100%;background:#153e58;color:white;text-align:center;min-height:44px}
+#reviewed-open:disabled,#topic-open:disabled{opacity:.45;cursor:default}
 .topic-resource{display:inline-block;margin-top:10px;border-radius:10px;background:#153e58;color:white;padding:10px 14px;text-decoration:none;font-weight:600}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #57a1b5;outline-offset:3px}
 .topic-sources{margin-top:12px;font-size:13px}.topic-sources a{display:block;margin-top:5px;color:#153e58;text-decoration:underline}.topic-disclaimer{font-size:12px;margin:10px 0 0}
-@media(max-width:480px){header{padding:18px}#messages{padding:14px}.notice{margin:12px}#topic-panel{margin:0 12px 12px}}
+@media(max-width:480px){header{padding:18px}#messages{padding:14px}.notice{margin:12px}#reviewed-panel,#topic-panel{margin:0 12px 12px}}
 
 </style>
 </head>
@@ -69,8 +69,29 @@ Bonjour, je suis ecorose AI. Je vous aide à retrouver les ressources de la plat
 </div>
 </section>
 
+<section id="reviewed-panel" aria-labelledby="reviewed-heading">
+<h2 id="reviewed-heading">Rechercher dans les fiches médicales</h2>
+<label for="reviewed-doc">Sujet</label>
+<select id="reviewed-doc"><option value="">Choisir un sujet</option></select>
+<label for="reviewed-intent" style="margin-top:12px">Type d’information</label>
+<select id="reviewed-intent">
+<option value="overview">Informations générales</option>
+<option value="definition">Définition</option>
+<option value="symptoms">Signes et symptômes</option>
+<option value="diagnosis">Diagnostic et examens</option>
+<option value="screening">Dépistage</option>
+<option value="prevention">Prévention</option>
+<option value="risks">Facteurs de risque</option>
+<option value="staging">Stades</option>
+<option value="treatment">Traitements</option>
+<option value="consultation">Préparer une consultation</option>
+<option value="support">Accompagnement</option>
+</select>
+<button id="reviewed-open" type="button" disabled style="margin-top:12px">Rechercher</button>
+</section>
+
 <section id="topic-panel" aria-labelledby="topic-heading">
-<h2 id="topic-heading">Explorer un sujet</h2>
+<h2 id="topic-heading">Questions rapides</h2>
 <label for="topic-select">Choisir un thème</label>
 <select id="topic-select">
 <option value="">Sélectionner un sujet</option>
@@ -142,6 +163,7 @@ document.getElementById("reset").addEventListener("click",()=>{
 });
 </script>
 <script src="assistant-topics.js?v=2" defer></script>
+<script src="assistant-reviewed.js?v=1" defer></script>
 <script src="assistant-guide.js" defer></script>
 <script src="orientation-api.js?v=1.0" defer></script>
 </body>
