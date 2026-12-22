@@ -47,6 +47,7 @@ small{display:block;margin-top:14px;text-align:center;color:#75636d}
 .topic-resource{display:inline-block;margin-top:10px;border-radius:10px;background:#153e58;color:white;padding:10px 14px;text-decoration:none;font-weight:600}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #57a1b5;outline-offset:3px}
 .topic-sources{margin-top:12px;font-size:13px}.topic-sources a{display:block;margin-top:5px;color:#153e58;text-decoration:underline}.topic-disclaimer{font-size:12px;margin:10px 0 0}
+.language-row{display:flex;gap:8px;align-items:stretch}.language-row input{min-width:0;flex:1;min-height:44px;padding:10px;border:1px solid #bacdd5;border-radius:10px;color:#153e58;font:inherit}.language-row button{background:#153e58;color:white;font-weight:600;text-align:center}.language-help,#language-status{font-size:13px;line-height:1.5;margin:8px 0}#language-status:empty{display:none}#language-status{color:#8a2638}#guided-options{margin-top:14px}#guided-options summary{cursor:pointer;font-weight:600;font-size:14px;margin-bottom:12px}
 @media(max-width:480px){header{padding:18px}#messages{padding:14px}.notice{margin:12px}#reviewed-panel,#topic-panel{margin:0 12px 12px}}
 
 </style>
@@ -65,12 +66,23 @@ Guide de navigation et d’orientation. Les parcours vous dirigent vers les ress
 
 <section id="messages" aria-live="polite">
 <div class="message bot">
-Bonjour, je suis ecorose AI. Je vous aide à retrouver les ressources de la plateforme. Choisissez un parcours ou une question ci-dessous.
+Bonjour, je suis ecorose AI. Je vous aide à retrouver les ressources de la plateforme. Posez une question générale ou choisissez un parcours ci-dessous.
 </div>
 </section>
 
 <section id="reviewed-panel" aria-labelledby="reviewed-heading">
-<h2 id="reviewed-heading">Rechercher dans les fiches médicales</h2>
+<h2 id="reviewed-heading">Poser une question</h2>
+<form id="language-form" autocomplete="off">
+<label for="language-question">Votre question générale</label>
+<div class="language-row">
+<input id="language-question" type="text" maxlength="160" autocomplete="off" spellcheck="false" required placeholder="Quels sont les symptômes du cancer du poumon ?">
+<button type="submit">Envoyer</button>
+</div>
+<p class="language-help">Posez une question générale, puis précisez par exemple « Et le diagnostic ? ». Ne saisissez aucune donnée de santé personnelle.</p>
+<p id="language-status" role="status" aria-live="polite"></p>
+</form>
+<details id="guided-options">
+<summary>Choisir un sujet et un type d’information</summary>
 <label for="reviewed-doc">Sujet</label>
 <select id="reviewed-doc"><option value="">Choisir un sujet</option></select>
 <label for="reviewed-intent" style="margin-top:12px">Type d’information</label>
@@ -88,6 +100,7 @@ Bonjour, je suis ecorose AI. Je vous aide à retrouver les ressources de la plat
 <option value="support">Accompagnement</option>
 </select>
 <button id="reviewed-open" type="button" disabled style="margin-top:12px">Rechercher</button>
+</details>
 </section>
 
 <section id="topic-panel" aria-labelledby="topic-heading">
@@ -164,6 +177,7 @@ document.getElementById("reset").addEventListener("click",()=>{
 </script>
 <script src="assistant-topics.js?v=2" defer></script>
 <script src="assistant-reviewed.js?v=1" defer></script>
+<script src="assistant-language.js?v=1" defer></script>
 <script src="assistant-guide.js" defer></script>
 <script src="orientation-api.js?v=1.0" defer></script>
 </body>
