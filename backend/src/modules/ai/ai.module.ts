@@ -1,3 +1,4 @@
+import { WhatsAppWebhookController } from './whatsapp/whatsapp-webhook.controller';
 import { ReviewedPublicController } from './retrieval/reviewed-public.controller';
 import { PublicDocumentaryController } from './retrieval/public-documentary.controller';
 import { DraftConversationService } from './retrieval/draft-conversation.service';
@@ -30,6 +31,7 @@ import { MockProvider } from './providers/mock.provider';
     AiChatController,
     PublicDocumentaryController,
     ReviewedPublicController,
+    WhatsAppWebhookController,
   ],
   providers: [
     {

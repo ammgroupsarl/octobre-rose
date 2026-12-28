@@ -14,6 +14,7 @@ import type {
 } from 'express';
 
 import { AppModule } from './app.module';
+import { WEBHOOK_PATH } from './modules/ai/whatsapp/webhook.security';
 import { GeminiProvider } from './modules/ai/providers/gemini.provider';
 import { AiProviderError } from './modules/ai/interfaces/ai-provider.interface';
 
@@ -76,6 +77,11 @@ async function bootstrap(): Promise<void> {
     express.json({
       limit: '32kb',
       strict: true,
+      verify: (req, _res, buf) => {
+        if (req.url?.split('?')[0] === WEBHOOK_PATH && req.method === 'POST') {
+          (req as Request & { ecoroseWhatsAppRaw?: Buffer }).ecoroseWhatsAppRaw = Buffer.from(buf);
+        }
+      },
     }),
   );
 
